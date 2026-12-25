@@ -2,6 +2,9 @@
   "name": "sol-nft",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "24.x"
+  },
   "description": "Alis Go: a sample site. Frontend demo with Phantom wallet connection on Solana devnet; not a real marketplace.",
   "scripts": {
     "dev": "next dev",
