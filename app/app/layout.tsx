@@ -1,37 +1,34 @@
-import './globals.css';
-import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
-import { ThemeProvider } from 'next-themes';
-import Wallet from './wallet';
+import "./globals.css";
+import type { Metadata } from "next";
+import { Inter, Syne } from "next/font/google";
+import type { ReactNode } from "react";
+import { DemoBanner } from "./components/site";
+import siargao from "@/static/photos/siargao.jpg";
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const syne = Syne({ subsets: ["latin"], variable: "--font-syne" });
+
+const title = "Alis Go: travel souvenirs from the Philippines";
+const description =
+  "A sample site: a frontend demo of a travel souvenir marketplace with Phantom wallet connection on Solana devnet.";
 
 export const metadata: Metadata = {
-  title: 'Alis Go',
-  description: 'Alis-Go Solana NFTs',
+  metadataBase: new URL("https://alis-go.vercel.app"),
+  title,
+  description,
   openGraph: {
-    title: 'Alis Go',
-    description: 'Discover the amazing world of Alis-Go Solana NFTs.',
-    images: [
-      {
-        url: '',
-        width: 800,
-        height: 600,
-        alt: 'Alis-Go Solana NFTs',
-      },
-    ],
+    title,
+    description,
+    images: [siargao.src],
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} theme-transition select-none`}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <Wallet>
-            {children}
-          </Wallet>
-        </ThemeProvider>
+    <html lang="en" className={`${inter.variable} ${syne.variable}`}>
+      <body>
+        <DemoBanner />
+        {children}
       </body>
     </html>
   );
